@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đề thi Địa lí - Chuyển dịch cơ cấu kinh tế</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f4f9;
+    color: #202b40;
+}
+
+header {
+    background: linear-gradient(120deg, #1746a2, #4385ed);
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+header h1 {
+    margin: 0 0 10px;
+    font-size: 27px;
+}
+
+.container {
+    max-width: 950px;
+    margin: 25px auto;
+    padding: 0 15px;
+}
+
+.section-title {
+    color: #2457c5;
+    font-size: 21px;
+    font-weight: bold;
+    margin: 28px 0 15px;
+}
+
+.question {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 15px;
+    border: 1px solid #e0e5ef;
+}
+
+.question-title {
+    font-weight: bold;
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.option {
+    display: block;
+    padding: 10px;
+    margin: 7px 0;
+    border: 1px solid #e0e5ef;
+    border-radius: 8px;
+    cursor: pointer;
+    line-height: 1.5;
+}
+
+.option:hover {
+    background: #f0f5ff;
+}
+
+input[type="radio"] {
+    margin-right: 8px;
+    accent-color: #2457c5;
+}
+
+.tf-item {
+    padding: 12px;
+    border: 1px solid #e0e5ef;
+    border-radius: 8px;
+    margin: 10px 0;
+    line-height: 1.6;
+}
+
+.tf-item label {
+    margin-right: 20px;
+    cursor: pointer;
+}
+
+.answer {
+    width: 100%;
+    max-width: 300px;
+    padding: 12px;
+    font-size: 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+}
+
+button {
+    border: none;
+    padding: 13px 22px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 9px;
+    cursor: pointer;
+    margin: 5px;
+}
+
+.submit {
+    background: #2457c5;
+    color: white;
+}
+
+.reset {
+    background: #e2e8f0;
+    color: #26354f;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+.result {
+    display: none;
+    background: white;
+    border: 2px solid #2457c5;
+    border-radius: 12px;
+    padding: 25px;
+    margin-top: 25px;
+    text-align: center;
+}
+
+.score {
+    font-size: 42px;
+    font-weight: bold;
+    color: #2457c5;
+}
+
+.correct {
+    border: 2px solid #28a568 !important;
+    background: #effff5;
+}
+
+.wrong {
+    border: 2px solid #e05252 !important;
+    background: #fff3f3;
+}
+
+.feedback {
+    display: block;
+    margin-top: 7px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.feedback.good {
+    color: #16834a;
+}
+
+.feedback.bad {
+    color: #d33434;
+}
+
+.option.correct-option {
+    border: 2px solid #28a568;
+    background: #effff5;
+}
+
+.option.wrong-option {
+    border: 2px solid #e05252;
+    background: #fff3f3;
+}
+
+.score-detail {
+    background: #f3f6fc;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 15px 0;
+    text-align: left;
+    line-height: 2;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #777;
+}
+
+@media(max-width:600px) {
+    header h1 {
+        font-size: 22px;
+    }
+
+    .question {
+        padding: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>ĐỀ THI ÔN TẬP ĐỊA LÍ</h1>
+    <p>Chủ đề: Chuyển dịch cơ cấu kinh tế</p>
+</header>
+
+<div class="container">
+
+<div id="exam"></div>
+
+<button class="submit" onclick="submitExam()">
+    NỘP BÀI VÀ CHẤM ĐIỂM
+</button>
+
+<button class="reset" onclick="resetExam()">
+    LÀM LẠI
+</button>
+
+<div class="result" id="result"></div>
+
+</div>
+
+<footer>
+    ĐỀ THI LUYỆN TẬP ĐỊA LÍ
+</footer>
+
+<script>
+
+// ==================================================
+// PHẦN I: TRẮC NGHIỆM
+// ==================================================
+
+const mcq = [
+
+[
+"Phát biểu nào sau đây đúng với sự chuyển dịch cơ cấu kinh tế ở nước ta hiện nay?",
+[
+"Đang chuyển dịch theo hướng công nghiệp hóa, hiện đại hóa.",
+"Tốc độ chuyển dịch cơ cấu ngành trong GDP diễn ra rất nhanh.",
+"Ưu tiên phát triển các ngành công nghiệp khai thác tài nguyên.",
+"Đáp ứng được hoàn toàn yêu cầu phát triển của đất nước hiện nay."
+],"A"
+],
+
+[
+"Một nền kinh tế tăng trưởng bền vững thể hiện ở",
+[
+"Nhịp độ tăng trưởng cao và ổn định.",
+"Cơ cấu kinh tế chuyển dịch hợp lí.",
+"Tốc độ tăng trưởng cao và có cơ cấu kinh tế hợp lí.",
+"Tốc độ tăng trưởng cao và bảo vệ được môi trường."
+],"C"
+],
+
+[
+"Nguyên nhân chủ yếu nào làm cho thành phần kinh tế Nhà nước giữ vai trò chủ đạo?",
+[
+"Chiếm tỉ trọng cao nhất trong cơ cấu GDP.",
+"Chi phối tất cả các thành phần kinh tế khác.",
+"Nắm giữ các ngành và lĩnh vực kinh tế then chốt.",
+"Số lượng doanh nghiệp thành lập mới nhiều nhất."
+],"C"
+],
+
+[
+"Sự chuyển dịch cơ cấu kinh tế của nước ta không diễn ra theo xu hướng nào?",
+[
+"Tăng tỉ trọng các sản phẩm có chất lượng cao.",
+"Giảm tỉ trọng các ngành công nghiệp chế biến.",
+"Ứng dụng khoa học - công nghệ và sáng tạo.",
+"Đa dạng hóa sản phẩm để phù hợp với thị trường."
+],"B"
+],
+
+[
+"Phát biểu nào không đúng với xu hướng chuyển dịch cơ cấu kinh tế nước ta hiện nay?",
+[
+"Tốc độ chuyển dịch đang diễn ra rất nhanh.",
+"Hình thành vùng động lực phát triển kinh tế.",
+"Chuyển dịch theo hướng công nghiệp hóa.",
+"Tỉ trọng kinh tế Nhà nước có sự thay đổi."
+],"A"
+],
+
+[
+"Theo biểu đồ GDP năm 2015 và 2021, nhận xét nào đúng về sự thay đổi GDP phân theo khu vực kinh tế?",
+[
+"Dịch vụ tăng nhiều hơn Nông, lâm nghiệp và thủy sản.",
+"Công nghiệp và xây dựng tăng chậm hơn Thuế sản phẩm trừ trợ cấp sản phẩm.",
+"Nông, lâm nghiệp và thủy sản tăng nhanh hơn công nghiệp và xây dựng.",
+"Thuế sản phẩm trừ trợ cấp sản phẩm tăng nhiều hơn Dịch vụ."
+],"A"
+],
+
+[
+"Chuyển dịch cơ cấu kinh tế của nước ta hiện nay mang lại ý nghĩa chủ yếu nào?",
+[
+"Tăng tỉ trọng ngành nông nghiệp.",
+"Đẩy mạnh phát triển kinh tế.",
+"Thúc đẩy xuất khẩu lao động.",
+"Tăng vai trò kinh tế nhà nước."
+],"B"
+],
+
+[
+"Các vùng kinh tế có sự phân hóa sản xuất cho thấy nước ta",
+[
+"Đã hình thành nhiều vùng kinh tế trọng điểm.",
+"Đã phát huy thế mạnh của từng vùng kinh tế.",
+"Đã hình thành các vùng chuyên canh sản xuất.",
+"Đã hình thành nhiều khu công nghiệp tập trung."
+],"B"
+],
+
+[
+"Vai trò quan trọng của khu vực kinh tế có vốn đầu tư nước ngoài thể hiện ở",
+[
+"Đóng góp cao nhất trong cơ cấu GDP.",
+"Tỉ trọng tăng nhanh trong cơ cấu GDP.",
+"Giữ vai trò chủ đạo trong nền kinh tế.",
+"Tỉ trọng trong cơ cấu GDP ổn định."
+],"B"
+],
+
+[
+"Cơ cấu GDP phân theo thành phần kinh tế nước ta chuyển biến rõ rệt chủ yếu do",
+[
+"Chuyển sang nền kinh tế thị trường.",
+"Thúc đẩy sự phát triển công nghiệp.",
+"Lao động dồi dào và tăng hàng năm.",
+"Tăng trưởng kinh tế gần đây nhanh."
+],"A"
+],
+
+[
+"Việc chuyển dịch cơ cấu kinh tế nước ta nhằm mục đích chủ yếu nào?",
+[
+"Cải thiện chất lượng tăng trưởng kinh tế.",
+"Đảm bảo tăng trưởng kinh tế bền vững.",
+"Nâng cao sức cạnh tranh của nền kinh tế.",
+"Đẩy nhanh tốc độ tăng trưởng kinh tế."
+],"B"
+],
+
+[
+"Khu vực kinh tế có vốn đầu tư nước ngoài tăng trưởng nhanh, nguyên nhân chủ yếu do",
+[
+"Thị trường tiêu thụ rộng, lao động dồi dào và giá rẻ.",
+"Nguồn lao động dồi dào, trình độ đã được nâng cao.",
+"Đẩy mạnh công nghiệp hóa, tăng năng suất lao động.",
+"Chính sách của nhà nước, trình độ phát triển kinh tế."
+],"D"
+],
+
+[
+"Phát biểu nào đúng với sự chuyển dịch cơ cấu kinh tế nước ta?",
+[
+"Chuyển dịch theo hướng công nghiệp hóa.",
+"Tốc độ chuyển dịch diễn ra nhanh chóng.",
+"Tỉ trọng dịch vụ giảm dần.",
+"Tỉ trọng công nghiệp thấp."
+],"A"
+],
+
+[
+"Xu hướng chuyển dịch cơ cấu nền kinh tế ở nước ta không phải là",
+[
+"Hình thành các vùng chuyên canh, vùng sản xuất nông nghiệp tập trung.",
+"Ưu tiên phát triển các ngành công nghiệp khai khoáng và nông nghiệp.",
+"Mở rộng các cơ sở dịch vụ và phát triển theo hướng hiện đại.",
+"Xây dựng các khu công nghiệp tập trung, khu chế xuất, khu công nghệ cao."
+],"B"
+],
+
+[
+"Nguyên nhân chủ yếu làm cho nước ta thu hút được nhiều vốn đầu tư nước ngoài là",
+[
+"Vị trí thuận lợi, xu hướng toàn cầu hóa và khu vực hóa.",
+"Có lợi thế về tài nguyên, lao động, chính sách phát triển.",
+"Cơ sở hạ tầng được cải thiện, an ninh chính trị ổn định.",
+"Chính sách phát triển, cơ sở vật chất kĩ thuật cải thiện."
+],"B"
+],
+
+[
+"Đặc điểm nào không đúng với khu vực kinh tế Nhà nước ở Việt Nam?",
+[
+"Quản lí các ngành và lĩnh vực kinh tế then chốt.",
+"Giữ vai trò chủ đạo trong nền kinh tế.",
+"Tỉ trọng giảm nhưng vẫn có sự biến động nhẹ.",
+"Tỉ trọng giữ ổn định trong cơ cấu GDP."
+],"D"
+],
+
+[
+"Phát biểu nào không đúng với cơ cấu kinh tế nước ta?",
+[
+"Chuyển dịch theo hướng công nghiệp hóa, hiện đại hóa.",
+"Ngành nông nghiệp đang có tỉ trọng thấp nhất trong cơ cấu.",
+"Chưa có sự liên kết trong nội vùng và giữa các vùng kinh tế.",
+"Kinh tế ngoài Nhà nước chiếm tỉ trọng lớn nhất trong GDP."
+],"C"
+],
+
+[
+"Cơ cấu kinh tế nước ta chuyển dịch theo hướng công nghiệp hóa, hiện đại hóa do nguyên nhân chủ yếu nào?",
+[
+"Xu thế toàn cầu hóa nền kinh tế thế giới, nguồn tài nguyên lớn.",
+"Thành tựu công cuộc đổi mới, hội nhập vào nền kinh tế thế giới.",
+"Ảnh hưởng của các mạng khoa học kĩ thuật, nguồn lao động lớn.",
+"Xu thế mở cửa hội nhập, nguồn lao động trình độ cao đông đảo."
+],"B"
+]
+
+];
+
+
+// ==================================================
+// PHẦN II: ĐÚNG - SAI
+// ==================================================
+
+const tf = [
+
+[
+"GDP phân theo ngành kinh tế giai đoạn 2010–2020",
+[
+["Giá trị sản xuất của các ngành kinh tế ở nước ta có tốc độ tăng không đều nhau.",true],
+["Giá trị sản xuất ngành nông nghiệp, lâm nghiệp, thủy sản luôn chiếm tỉ trọng thấp nhất.",false],
+["Giá trị sản xuất của ngành dịch vụ có tốc độ tăng trưởng mạnh nhất.",false],
+["Giá trị sản xuất của ngành công nghiệp, xây dựng tăng trưởng liên tục qua các năm.",true]
+]
+],
+
+[
+"Thông tin về chuyển dịch cơ cấu kinh tế",
+[
+["Cơ cấu kinh tế nước ta chuyển dịch mạnh mẽ theo hướng công nghiệp hóa, hiện đại hóa.",true],
+["Tỉ trọng đóng góp của công nghiệp, xây dựng và dịch vụ trong GDP ngày càng tăng.",true],
+["Giá trị sản xuất của ngành nông nghiệp, lâm nghiệp, thủy sản ngày càng giảm.",false],
+["Sự chuyển dịch cơ cấu kinh tế có mối quan hệ mật thiết với sự chuyển dịch cơ cấu lao động.",true]
+]
+],
+
+[
+"Thông tin về nền kinh tế nhiều thành phần",
+[
+["Thành phần kinh tế Nhà nước giữ vai trò chủ đạo trong nền kinh tế nước ta.",true],
+["Để đẩy mạnh mô hình kinh tế thị trường, nước ta chú trọng phát triển thành phần kinh tế Nhà nước.",false],
+["Kinh tế tư nhân đang là một trong những động lực phát triển nền kinh tế.",true],
+["Đường lối, chính sách của Đảng và Nhà nước có ảnh hưởng lớn đến sự phát triển của các thành phần kinh tế.",true]
+]
+],
+
+[
+"Thông tin về chuyển dịch cơ cấu theo hướng công nghiệp hóa, hiện đại hóa",
+[
+["GDP chuyển dịch theo hướng tăng tỉ trọng dịch vụ, giảm công nghiệp, xây dựng và nông, lâm nghiệp, thủy sản.",false],
+["Quá trình chuyển dịch cơ cấu ngành kinh tế diễn ra tích cực, tuy nhiên tốc độ chuyển dịch còn chậm.",true],
+["Phát triển công nghiệp hiện đại chủ yếu giúp giải quyết nhiều việc làm, nâng cao thu nhập và đời sống.",false],
+["Thu hút đầu tư nước ngoài là giải pháp chủ yếu nhất để đẩy mạnh chuyển dịch cơ cấu kinh tế.",false]
+]
+]
+
+];
+
+
+// ==================================================
+// PHẦN III: TRẢ LỜI NGẮN
+// ==================================================
+
+const shortQuestions = [
+
+[
+"Tốc độ tăng trưởng công nghiệp, xây dựng năm 2020 so với 2010 cao hơn tốc độ tăng trưởng dịch vụ bao nhiêu %? (Làm tròn 1 chữ số thập phân).",
+"24,4"
+],
+
+[
+"Tổng GDP năm 2020 tăng thêm bao nhiêu % so với năm 2010 (năm 2010 = 100%)? (Làm tròn hàng đơn vị).",
+"182"
+],
+
+[
+"Tổng GDP năm 2020 tăng gấp bao nhiêu lần so với năm 2010? (Làm tròn 1 chữ số thập phân).",
+"2,8"
+],
+
+[
+"Tỉ trọng công nghiệp và xây dựng năm 2023 tăng bao nhiêu phần trăm so với năm 2010? (Làm tròn 1 chữ số thập phân).",
+"4,6"
+],
+
+[
+"Tỉ trọng công nghiệp, xây dựng tăng nhanh hơn tỉ trọng dịch vụ bao nhiêu %? (Làm tròn 1 chữ số thập phân).",
+"3,9"
+],
+
+[
+"Năm 2020, công nghiệp và xây dựng chiếm bao nhiêu % trong cơ cấu GDP? (Làm tròn 1 chữ số thập phân).",
+"38,9"
+]
+
+];
+
+
+// ==================================================
+// PHẦN IV: TẠO ĐỀ THI
+// ==================================================
+
+const exam = document.getElementById("exam");
+
+function addSection(title) {
+    exam.innerHTML += `
+        <div class="section-title">${title}</div>
+    `;
+}
+
+
+// ---------------- TRẮC NGHIỆM ----------------
+
+addSection("PHẦN I. TRẮC NGHIỆM NHIỀU LỰA CHỌN");
+
+mcq.forEach((q, i) => {
+
+    let id = "mcq" + i;
+
+    let html = `
+    <div class="question" id="card-${id}">
+
+        <div class="question-title">
+            Câu ${i+1}: ${q[0]}
+        </div>
+    `;
+
+    q[1].forEach((option, j) => {
+
+        let letter = ["A","B","C","D"][j];
+
+        html += `
+        <label class="option" data-choice="${letter}">
+
+            <input
+                type="radio"
+                name="${id}"
+                value="${letter}"
+            >
+
+            <b>${letter}.</b> ${option}
+            <span class="feedback" aria-live="polite"></span>
+
+        </label>
+        `;
+
+    });
+
+    html += `</div>`;
+
+    exam.innerHTML += html;
+
+});
+
+
+// ---------------- ĐÚNG SAI ----------------
+
+addSection("PHẦN II. TRẮC NGHIỆM ĐÚNG - SAI");
+
+tf.forEach((q, i) => {
+
+    exam.innerHTML += `
+    <div class="question">
+
+        <div class="question-title">
+            Câu ${i+1}: ${q[0]}
+        </div>
+    `;
+
+    q[1].forEach((item, j) => {
+
+        let id = "tf" + i + "_" + j;
+
+        exam.innerHTML += `
+        <div class="tf-item" id="card-${id}">
+
+            ${String.fromCharCode(97+j)}) ${item[0]}
+
+            <br><br>
+
+            <label>
+                <input
+                    type="radio"
+                    name="${id}"
+                    value="Đ"
+                >
+                Đúng
+            </label>
+
+            <label>
+                <input
+                    type="radio"
+                    name="${id}"
+                    value="S"
+                >
+                Sai
+            </label>
+
+            <span class="feedback" id="feedback-${id}"></span>
+
+        </div>
+        `;
+
+    });
+
+    exam.innerHTML += `</div>`;
+
+});
+
+
+// ---------------- TRẢ LỜI NGẮN ----------------
+
+addSection("PHẦN III. TRẢ LỜI NGẮN");
+
+shortQuestions.forEach((q, i) => {
+
+    let id = "short" + i;
+
+    exam.innerHTML += `
+    <div class="question" id="card-${id}">
+
+        <div class="question-title">
+            Câu ${i+1}: ${q[0]}
+        </div>
+
+        <input
+            type="text"
+            class="answer"
+            id="${id}"
+            placeholder="Nhập đáp án của bạn"
+        >
+
+        <span class="feedback" id="feedback-${id}"></span>
+
+    </div>
+    `;
+
+});
+
+
+// ==================================================
+// PHẦN V: HỆ THỐNG CHẤM ĐIỂM
+// ==================================================
+
+function normalize(value) {
+
+    return String(value)
+        .trim()
+        .toLowerCase()
+        .replace(",", ".")
+        .replace(/\s+/g, "");
+
+}
+
+
+function submitExam() {
+
+    // Không cho phép nộp bài nhiều lần
+
+    let result = document.getElementById("result");
+
+    if (result.dataset.submitted === "true") {
+        return;
+    }
+
+    let mcqScore = 0;
+    let tfScore = 0;
+    let shortScore = 0;
+
+    let mcqCorrect = 0;
+    let shortCorrect = 0;
+
+    let tfDetails = [];
+
+    let unanswered = 0;
+
+
+    // ==========================================
+    // 1. CHẤM TRẮC NGHIỆM
+    // ==========================================
+
+    mcq.forEach((q, i) => {
+
+        let id = "mcq" + i;
+
+        let selected = document.querySelector(
+            `input[name="${id}"]:checked`
+        );
+
+        let userAnswer = selected ? selected.value : "";
+
+        let correct = userAnswer === q[2];
+
+        if (!userAnswer) {
+            unanswered++;
+        }
+
+        let card = document.getElementById("card-" + id);
+
+        let options = card.querySelectorAll(".option");
+
+        // Chữa trực tiếp từng phương án
+
+        options.forEach(option => {
+
+            let choice = option.dataset.choice;
+
+            let feedback = option.querySelector(".feedback");
+
+            if (choice === q[2]) {
+
+                option.classList.add("correct-option");
+
+                feedback.textContent = "✓ Đáp án đúng";
+
+                feedback.classList.add("good");
+
+            }
+
+            if (choice === userAnswer && !correct) {
+
+                option.classList.add("wrong-option");
+
+                feedback.textContent = "✗ Bạn đã chọn đáp án này";
+
+                feedback.classList.add("bad");
+
+            }
+
+        });
+
+        if (correct) {
+
+            mcqCorrect++;
+
+            mcqScore += 0.25;
+
+            card.classList.add("correct");
+
+        } else {
+
+            card.classList.add("wrong");
+
+        }
+
+    });
+
+
+    // ==========================================
+    // 2. CHẤM ĐÚNG - SAI
+    // ==========================================
+
+    tf.forEach((q, i) => {
+
+        let correctCount = 0;
+
+        q[1].forEach((item, j) => {
+
+            let id = "tf" + i + "_" + j;
+
+            let selected = document.querySelector(
+                `input[name="${id}"]:checked`
+            );
+
+            let userAnswer = selected ? selected.value : "";
+
+            let correctAnswer = item[1] ? "Đ" : "S";
+
+            let correct = userAnswer === correctAnswer;
+
+            if (!userAnswer) {
+                unanswered++;
+            }
+
+            let tfCard = document.getElementById("card-" + id);
+
+            let tfFeedback = document.getElementById("feedback-" + id);
+
+            if (correct) {
+
+                correctCount++;
+
+                tfCard.classList.add("correct");
+
+                tfFeedback.textContent = "✓ Chính xác";
+
+                tfFeedback.classList.add("good");
+
+            } else {
+
+                tfCard.classList.add("wrong");
+
+                tfFeedback.textContent =
+                    `✗ Đáp án đúng: ${correctAnswer === "Đ" ? "Đúng" : "Sai"}`;
+
+                tfFeedback.classList.add("bad");
+
+            }
+
+        });
+
+
+        // TÍNH ĐIỂM THEO SỐ Ý ĐÚNG
+
+        let point = 0;
+
+        if (correctCount === 1) {
+            point = 0.1;
+        }
+
+        else if (correctCount === 2) {
+            point = 0.25;
+        }
+
+        else if (correctCount === 3) {
+            point = 0.5;
+        }
+
+        else if (correctCount === 4) {
+            point = 1;
+        }
+
+        tfScore += point;
+
+        tfDetails.push({
+            question: i+1,
+            correct: correctCount,
+            point: point
+        });
+
+    });
+
+
+    // ==========================================
+    // 3. CHẤM TRẢ LỜI NGẮN
+    // ==========================================
+
+    shortQuestions.forEach((q, i) => {
+
+        let id = "short" + i;
+
+        let input = document.getElementById(id);
+
+        let userAnswer = input.value;
+
+        let correct = normalize(userAnswer) === normalize(q[1]);
+
+        if (!userAnswer.trim()) {
+            unanswered++;
+        }
+
+        let shortCard = document.getElementById("card-" + id);
+
+        let shortFeedback = document.getElementById("feedback-" + id);
+
+        if (correct) {
+
+            shortCorrect++;
+
+            shortScore += 0.25;
+
+            shortCard.classList.add("correct");
+
+            shortFeedback.textContent = "✓ Chính xác";
+
+            shortFeedback.classList.add("good");
+
+        } else {
+
+            shortCard.classList.add("wrong");
+
+            shortFeedback.textContent = `✗ Đáp án đúng: ${q[1]}`;
+
+            shortFeedback.classList.add("bad");
+
+        }
+
+    });
+
+
+    // ==========================================
+    // 4. TỔNG KẾT ĐIỂM
+    // ==========================================
+
+    let totalScore = mcqScore + tfScore + shortScore;
+
+    totalScore = Math.round(totalScore * 100) / 100;
+
+    result.style.display = "block";
+
+    result.dataset.submitted = "true";
+
+
+    // ==========================================
+    // 5. HIỂN THỊ KẾT QUẢ
+    // ==========================================
+
+    let tfResult = tfDetails.map(q => {
+
+        return `
+            <div>
+                Câu ${q.question}:
+                ${q.correct}/4 ý đúng
+                → <b>${q.point.toFixed(2).replace(".", ",")} điểm</b>
+            </div>
+        `;
+
+    }).join("");
+
+
+    result.innerHTML = `
+
+        <h2>KẾT QUẢ BÀI THI</h2>
+
+        <div class="score">
+            ${totalScore.toFixed(2).replace(".", ",")}/10
+        </div>
+
+        <div class="score-detail">
+
+            <h3>CHI TIẾT ĐIỂM</h3>
+
+            <div>
+                <b>Phần I - Trắc nghiệm:</b>
+                ${mcqScore.toFixed(2).replace(".", ",")}/4,5
+                (${mcqCorrect}/18 câu đúng)
+            </div>
+
+            <div>
+                <b>Phần II - Đúng sai:</b>
+                ${tfScore.toFixed(2).replace(".", ",")}/4
+            </div>
+
+            ${tfResult}
+
+            <div>
+                <b>Phần III - Trả lời ngắn:</b>
+                ${shortScore.toFixed(2).replace(".", ",")}/1,5
+                (${shortCorrect}/6 câu đúng)
+            </div>
+
+            <hr>
+
+            <div>
+                <b>Tổng điểm:
+                ${totalScore.toFixed(2).replace(".", ",")}/10</b>
+            </div>
+
+            <div>
+                Số câu/ý chưa trả lời: ${unanswered}
+            </div>
+
+        </div>
+
+    `;
+
+
+    // Khóa toàn bộ bài thi sau khi nộp
+
+    document.querySelectorAll("input").forEach(input => {
+        input.disabled = true;
+    });
+
+    result.scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+
+// ==================================================
+// PHẦN VI: LÀM LẠI
+// ==================================================
+
+function resetExam() {
+
+    if (confirm("Bạn có chắc chắn muốn làm lại bài thi?")) {
+
+        location.reload();
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
